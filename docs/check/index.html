@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>VyLite Free PC Check | Windows 10/11 ゲーム設定セルフ診断</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg-deep: #020611;
+  --bg-base: #06142A;
+  --panel: #0B2140;
+  --panel-hi: #102B50;
+  --brand: #0A84FF;
+  --cyan: #25E4FF;
+  --text: #F7FBFF;
+  --muted: #91A5BD;
+  --ok: #16F28B;
+  --warn: #FFC928;
+  --bad: #FF3B57;
+  --border: rgba(37, 228, 255, 0.20);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(80% 50% at 85% 0%, rgba(10, 132, 255, 0.16), transparent 65%), var(--bg-deep);
+  color: var(--text);
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.65;
+}
+main { max-width: 820px; margin: 0 auto; padding: 28px 20px 72px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.02em; color: var(--text); text-decoration: none; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+nav.lang { display: flex; gap: 8px; }
+nav.lang button {
+  background: var(--bg-base);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+nav.lang button[aria-pressed="true"] {
+  background: rgba(10, 132, 255, 0.22);
+  border-color: var(--cyan);
+  color: var(--text);
+}
+.hero {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.35; }
+.lead { margin: 0; color: var(--muted); font-size: 15px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+h2 { margin: 0 0 12px; font-size: 17px; color: var(--text); }
+.env-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.field select {
+  width: 100%;
+  background: var(--bg-base);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+.checklist { display: grid; gap: 10px; }
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--bg-base);
+  border: 1px solid rgba(37, 228, 255, 0.14);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.item:hover { background: var(--panel-hi); border-color: rgba(37, 228, 255, 0.34); }
+.item input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--brand); flex-shrink: 0; }
+.item-title { font-weight: 600; font-size: 14px; color: var(--text); }
+.item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.btn-primary {
+  background: var(--brand);
+  color: var(--text);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary {
+  background: var(--panel-hi);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.result { display: none; }
+.result.visible { display: block; }
+.status-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-ok { background: rgba(22, 242, 139, 0.16); color: var(--ok); border: 1px solid rgba(22, 242, 139, 0.35); }
+.badge-warn { background: rgba(255, 201, 40, 0.16); color: var(--warn); border: 1px solid rgba(255, 201, 40, 0.35); }
+.badge-bad { background: rgba(255, 59, 87, 0.16); color: var(--bad); border: 1px solid rgba(255, 59, 87, 0.35); }
+.rec-list { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+.rec-list li { margin: 6px 0; }
+.cta-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--bg-base);
+  border: 1px solid rgba(37, 228, 255, 0.28);
+}
+.note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(145, 165, 189, 0.16); font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="../guide/"><span class="brand-dot"></span><span>VyLite Free PC Check</span></a>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 id="t-h1">インストール不要・1分 Windows 10/11 ゲーム設定セルフ診断</h1>
+    <p class="lead" id="t-lead">今のPC環境と普段の使い方に当てはまる項目にチェックを入れると、見直しやすい標準設定の抜け漏れと、安全に戻せる手順をその場で整理します（ブラウザ内だけで完結・データ送信なし）。</p>
+  </section>
+
+  <section class="card">
+    <h2 id="t-env-h2">1. お使いの PC 環境</h2>
+    <div class="env-grid">
+      <div class="field">
+        <label for="env-os" id="t-os-lbl">OS</label>
+        <select id="env-os">
+          <option value="win11">Windows 11</option>
+          <option value="win10">Windows 10 (1909+)</option>
+          <option value="other">Mac / Linux / Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="env-form" id="t-form-lbl">本体タイプ</label>
+        <select id="env-form">
+          <option value="desktop">デスクトップ PC</option>
+          <option value="laptop">ノート PC</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="env-gpu" id="t-gpu-lbl">GPU</label>
+        <select id="env-gpu">
+          <option value="nvidia">NVIDIA GeForce</option>
+          <option value="amd">AMD Radeon</option>
+          <option value="other">内蔵 GPU / 不明</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 id="t-chk-h2">2. 今のPCで気になっている項目にチェック</h2>
+    <div class="checklist" id="checklist"></div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="btn-run">診断結果を表示する</button>
+      <button type="button" class="btn-secondary" id="btn-reset">リセット</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result-box" aria-live="polite">
+    <div class="status-row">
+      <span class="badge" id="res-badge"></span>
+      <strong id="res-title"></strong>
+    </div>
+    <p id="res-summary" style="margin:0;color:var(--muted);font-size:14px;"></p>
+    <ul class="rec-list" id="res-list"></ul>
+
+    <div class="cta-box" id="cta-box"></div>
+    <p class="note" id="t-disclaimer">※効果はPC構成やゲームタイトルによって異なります。設定を変更する前に、必ず Windows の復元ポイント作成を推奨します。</p>
+  </section>
+
+  <footer>
+    <a href="../guide/" id="f-guide">VyLite 製品説明</a>
+    <a href="../terms/" id="f-terms">利用規約・プライバシー</a>
+    <a href="https://discord.gg/yFmGnM6rDn" target="_blank" rel="noopener">VyLite Discord</a>
+    <a href="https://vylite.booth.pm/items/7423859" target="_blank" rel="noopener">BOOTH (JP)</a>
+  </footer>
+</main>
+
+<script>
+const ITEMS = [
+  {
+    id: 'gamebar',
+    ja: { t: 'クリップを撮らないのに Game Bar / バックグラウンド録画が初期設定のまま', s: 'プレイ中も裏で録画バッファが動き続けます', tip: 'Windows 設定 → ゲーム → キャプチャ でバックグラウンド録画を確認（戻せる標準設定）' },
+    en: { t: 'Game Bar / background recording is still on default even when not clipping', s: 'Keeps recording buffer active behind gameplay', tip: 'Check Windows Settings > Gaming > Captures for background recording (reversible)' }
+  },
+  {
+    id: 'edge',
+    ja: { t: 'ブラウザ（Edge 等）を閉じてもスタートアップブーストや裏動作がオンのまま', s: 'ゲーム起動中も裏でメモリ・CPU を消費しやすい項目です', tip: 'Edge 設定 → システムとパフォーマンス → スタートアップブーストとバックグラウンド拡張をオフ' },
+    en: { t: 'Browser (Edge, etc.) startup boost & background extensions remain enabled', s: 'Consumes memory and CPU even after closing browser windows', tip: 'Disable Startup Boost and background apps in Edge > System and performance' }
+  },
+  {
+    id: 'telemetry',
+    ja: { t: 'Windows 11 の Copilot / Recall / おすすめ広告・テレメトリを触っていない', s: 'OS 初期状態では通知・提案・診断タスクが多く動きます', tip: 'プライバシーとセキュリティの提案・診断設定と不要なスタートアップを整理' },
+    en: { t: 'Windows 11 Copilot / Recall / tips & telemetry settings are untouched', s: 'Default OS installs run extra background suggestions and diagnostics', tip: 'Review Privacy & security recommendations and disable unneeded startup entries' }
+  },
+  {
+    id: 'delivery',
+    ja: { t: 'Windows Update の「配信の最適化（P2P 共有）」を確認していない', s: '回線帯域やディスク I/O を予期せず使う場合があります', tip: 'Windows Update → 詳細オプション → 配信の最適化 で他PCからのダウンロードをオフ' },
+    en: { t: 'Windows Update Delivery Optimization (P2P sharing) was never checked', s: 'Can cause unexpected background network or disk activity', tip: 'Turn off downloads from other PCs in Windows Update > Advanced options > Delivery Optimization' }
+  },
+  {
+    id: 'nvidia',
+    ja: { t: 'NVIDIA コントロールパネルの詳細設定が初期化やドライバー更新後に戻っている', s: 'ドライバー更新時に設定が初期化されることがあります', tip: 'NVIDIA 設定の電源管理モードや低遅延設定を確認（環境ごとの動作確認を推奨）' },
+    en: { t: 'NVIDIA Control Panel settings reset after a driver update', s: 'Clean driver installs often revert custom 3D settings', tip: 'Recheck NVIDIA 3D power management and low latency settings after driver updates' }
+  },
+  {
+    id: 'network',
+    ja: { t: '有線 LAN・ネットワーク関連の設定を初期状態のまま使っている', s: '省電力機能や不要なアダプター設定が残っている場合があります', tip: 'ネットワークアダプターの省電力関連設定を見直し（変更前の値をメモ）' },
+    en: { t: 'Ethernet / network adapter settings are still completely stock', s: 'Default power-saving options on NICs can add jitter', tip: 'Review NIC power-saving properties and note original values before changing' }
+  },
+  {
+    id: 'priority',
+    ja: { t: 'ゲーム起動中に Discord や裏アプリが同じ優先度で動いている', s: 'タスク切替や配信・通話併用時に引っかかりを感じやすい要因です', tip: 'ゲーム起動中だけ対象プロセスの優先度・裏方アプリの割り当てを整理する' },
+    en: { t: 'Background apps (Discord, overlays, launchers) compete equally with your game', s: 'Can feel uneven during alt-tabbing, voice chat, or streaming', tip: 'Manage foreground game priority and isolate background apps while gaming' }
+  },
+  {
+    id: 'reset_fear',
+    ja: { t: '動画を見ながら手動でレジストリや設定を変えたが、何を戻せばいいか分からない', s: 'PC 初期化や不具合時に元の値へ戻せなくなるのが一番のトラブル原因です', tip: '変更前に必ず Windows の復元ポイントを作り、変更前後の値を履歴として残す' },
+    en: { t: 'Applied manual tweaks from videos and lost track of how to revert them', s: 'Hard to roll back when an update or capture feature breaks', tip: 'Always create a Windows Restore Point and keep a per-setting rollback history' }
+  }
+];
+
+const COPY = {
+  ja: {
+    h1: 'インストール不要・1分 Windows 10/11 ゲーム設定セルフ診断',
+    lead: '今のPC環境と当てはまる項目にチェックを入れると、見直しやすい標準設定の抜け漏れと、安全に戻せる手順をその場で整理します（ブラウザ内だけで完結・データ送信なし）。',
+    envH2: '1. お使いの PC 環境',
+    osLbl: 'OS',
+    formLbl: '本体タイプ',
+    gpuLbl: 'GPU',
+    chkH2: '2. 今のPCで当てはまる項目にチェック',
+    run: '診断結果を表示する',
+    reset: 'リセット',
+    disclaimer: '※効果はPC環境によって異なります。FPS 向上などの数値は保証していません。設定変更前に復元ポイントの作成を推奨します。',
+    guide: 'VyLite 製品説明',
+    terms: '利用規約・プライバシー',
+    unsupportedBadge: 'VyLite 対象外環境',
+    unsupportedTitle: 'この環境は VyLite のサポート対象外です（手動の標準設定のみご利用ください）',
+    unsupportedSummary: 'VyLite は Windows 10（1909以降）/ 11 のデスクトップ PC・NVIDIA GPU 専用です（ノート PC・AMD GPU・Mac/Linux はサポート対象外）。以下の標準 Windows 設定だけを手動で見直すのが安全です。',
+    okBadge: '整理済み',
+    okTitle: 'チェックされた見直し候補は少なめです',
+    okSummary: '大きく抜けている項目は見当たりません。設定を触る時は、変更前の値と復元ポイントを残しておくと初期化や不具合時に安心です。',
+    warnBadge: '見直し余地あり',
+    warnTitle: (n) => `${n} 項目の見直し候補が見つかりました（VyLite 対応環境）`,
+    warnSummary: '1 つずつ手動で調べて変更することもできますが、変更前の値を残さないまま触ると不具合時に戻せなくなります。下の項目を順に確認するか、復元ポイント自動作成つきで一括管理できるツールを使うのが安全です。',
+    ctaUnsupported: '<p style="margin:0 0 10px;font-size:14px;"><strong>無料のコミュニティ・情報更新:</strong> 安全な Windows 標準設定の検証メモや更新情報は VyLite Discord（参加無料）でも公開しています。</p><div class="actions"><a class="btn-secondary" href="https://discord.gg/yFmGnM6rDn" target="_blank" rel="noopener">VyLite Discord に無料参加する</a></div>',
+    ctaSupported: '<p style="margin:0 0 8px;font-size:14px;"><strong>手動で 1 つずつ変えるのが面倒・戻せなくなるのが不安な方へ</strong></p><p style="margin:0 0 12px;font-size:13px;color:var(--muted);">VyLite（買い切り 5,980 円・月額なし）は、Windows の基本最適化・NVIDIA GPU 詳細設定・ネットワーク最適化・ゲーム起動中のプロセス自動優先度調整を 1 つにまとめたデスクトップ向けアプリです。PC 自動最適化では Windows の復元ポイントを自動作成し、セキュリティ関連設定（VBS・UAC 等）は自動で変更しません。変更前の値を記録しているため「履歴・復元」「症状別復元」から元に戻せます。</p><div class="actions"><a class="btn-primary" href="https://vylite.booth.pm/items/7423859" target="_blank" rel="noopener">BOOTH で VyLite を見る（¥5,980 買い切り）</a><a class="btn-secondary" href="https://discord.gg/yFmGnM6rDn" target="_blank" rel="noopener">まず Discord（無料）で質問・更新を見る</a></div>'
+  },
+  en: {
+    h1: '1-Minute Windows 10/11 Gaming Setup Self-Check (No Install)',
+    lead: 'Select your PC setup and any items that apply to see reversible optimization checkpoints right in your browser (runs 100% locally, no data sent).',
+    envH2: '1. Your PC Environment',
+    osLbl: 'OS',
+    formLbl: 'Form Factor',
+    gpuLbl: 'GPU',
+    chkH2: '2. Check what applies to your current setup',
+    run: 'Show Diagnostic Summary',
+    reset: 'Reset',
+    disclaimer: 'Results vary by hardware and game. No FPS gain percentage is guaranteed. Always create a Windows Restore Point before applying system tweaks.',
+    guide: 'Product Guide',
+    terms: 'Terms & Privacy',
+    unsupportedBadge: 'Not Supported by VyLite',
+    unsupportedTitle: 'Your environment is outside VyLite support (use manual Windows steps only)',
+    unsupportedSummary: 'VyLite supports Windows 10 (1909+) / 11 desktop PCs with NVIDIA GPUs only (laptops, AMD GPUs, and macOS/Linux are not supported). You can still safely review the standard Windows items below manually.',
+    okBadge: 'Looking Clean',
+    okTitle: 'Few unchecked optimization items selected',
+    okSummary: 'No major gaps were checked. Whenever you tweak Windows manually, keep a restore point and log original values so you can roll back cleanly.',
+    warnBadge: 'Checkpoints Found',
+    warnTitle: (n) => `${n} optimization checkpoints found (VyLite-compatible desktop)`,
+    warnSummary: 'You can apply these manually one by one, or use a tool that keeps a rollback log and automatic restore point so updates or capture tools do not leave you stuck.',
+    ctaUnsupported: '<p style="margin:0 0 10px;font-size:14px;"><strong>Free Community & Notes:</strong> Join the VyLite Discord for safe Windows configuration notes and update logs.</p><div class="actions"><a class="btn-secondary" href="https://discord.gg/yFmGnM6rDn" target="_blank" rel="noopener">Join VyLite Discord (Free)</a></div>',
+    ctaSupported: '<p style="margin:0 0 8px;font-size:14px;"><strong>Want a safer one-click workflow with rollback history?</strong></p><p style="margin:0 0 12px;font-size:13px;color:var(--muted);">VyLite (one-time purchase, no subscription) combines Windows optimization, NVIDIA GPU tuning, network tuning, and automatic per-game process priority in a 5-language desktop app. Auto Optimize automatically creates a Windows Restore Point, never touches security settings (VBS/UAC), and records prior values for History & Symptom-based Restore.</p><div class="actions"><a class="btn-primary" href="https://vylite.booth.pm/items/7423859" target="_blank" rel="noopener">View VyLite on BOOTH (One-Time)</a><a class="btn-secondary" href="https://discord.gg/yFmGnM6rDn" target="_blank" rel="noopener">Join VyLite Discord (Free)</a></div>'
+  }
+};
+
+let lang = (location.hash === '#en' || navigator.language.toLowerCase().startsWith('en')) ? 'en' : 'ja';
+
+function renderChecklist() {
+  const wrap = document.getElementById('checklist');
+  const checked = new Set([...wrap.querySelectorAll('input:checked')].map((i) => i.value));
+  wrap.innerHTML = '';
+  for (const item of ITEMS) {
+    const t = item[lang];
+    const lbl = document.createElement('label');
+    lbl.className = 'item';
+    lbl.innerHTML = `<input type="checkbox" value="${item.id}" ${checked.has(item.id) ? 'checked' : ''}><div><div class="item-title">${t.t}</div><div class="item-sub">${t.s}</div></div>`;
+    wrap.appendChild(lbl);
+  }
+}
+
+function applyLang() {
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.getElementById('t-h1').textContent = c.h1;
+  document.getElementById('t-lead').textContent = c.lead;
+  document.getElementById('t-env-h2').textContent = c.envH2;
+  document.getElementById('t-os-lbl').textContent = c.osLbl;
+  document.getElementById('t-form-lbl').textContent = c.formLbl;
+  document.getElementById('t-gpu-lbl').textContent = c.gpuLbl;
+  document.getElementById('t-chk-h2').textContent = c.chkH2;
+  document.getElementById('btn-run').textContent = c.run;
+  document.getElementById('btn-reset').textContent = c.reset;
+  document.getElementById('t-disclaimer').textContent = c.disclaimer;
+  document.getElementById('f-guide').textContent = c.guide;
+  document.getElementById('f-terms').textContent = c.terms;
+  for (const b of document.querySelectorAll('nav.lang button')) {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  }
+  renderChecklist();
+  if (document.getElementById('result-box').classList.contains('visible')) runDiag();
+}
+
+function runDiag() {
+  const c = COPY[lang];
+  const os = document.getElementById('env-os').value;
+  const form = document.getElementById('env-form').value;
+  const gpu = document.getElementById('env-gpu').value;
+  const supported = (os === 'win11' || os === 'win10') && form === 'desktop' && gpu === 'nvidia';
+  const pickedIds = new Set([...document.querySelectorAll('#checklist input:checked')].map((i) => i.value));
+  const picked = ITEMS.filter((it) => pickedIds.has(it.id));
+
+  const badge = document.getElementById('res-badge');
+  const title = document.getElementById('res-title');
+  const summary = document.getElementById('res-summary');
+  const list = document.getElementById('res-list');
+  const cta = document.getElementById('cta-box');
+
+  if (!supported) {
+    badge.className = 'badge badge-bad';
+    badge.textContent = c.unsupportedBadge;
+    title.textContent = c.unsupportedTitle;
+    summary.textContent = c.unsupportedSummary;
+    cta.innerHTML = c.ctaUnsupported;
+  } else if (picked.length === 0) {
+    badge.className = 'badge badge-ok';
+    badge.textContent = c.okBadge;
+    title.textContent = c.okTitle;
+    summary.textContent = c.okSummary;
+    cta.innerHTML = c.ctaSupported;
+  } else {
+    badge.className = 'badge badge-warn';
+    badge.textContent = c.warnBadge;
+    title.textContent = c.warnTitle(picked.length);
+    summary.textContent = c.warnSummary;
+    cta.innerHTML = c.ctaSupported;
+  }
+
+  list.innerHTML = '';
+  for (const item of picked) {
+    const li = document.createElement('li');
+    li.textContent = item[lang].tip;
+    list.appendChild(li);
+  }
+  const box = document.getElementById('result-box');
+  box.classList.add('visible');
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+for (const b of document.querySelectorAll('nav.lang button')) {
+  b.addEventListener('click', () => { lang = b.dataset.lang; location.hash = lang; applyLang(); });
+}
+document.getElementById('btn-run').addEventListener('click', runDiag);
+document.getElementById('btn-reset').addEventListener('click', () => {
+  for (const i of document.querySelectorAll('#checklist input')) i.checked = false;
+  document.getElementById('result-box').classList.remove('visible');
+});
+applyLang();
+</script>
+</body>
+</html>
