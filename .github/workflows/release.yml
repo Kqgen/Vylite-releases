@@ -75,8 +75,8 @@ jobs:
       - uses: msys2/setup-msys2@66cd2cce69caa17b53920067426061ca1de3a884
         id: msys2
         with:
-          msystem: MINGW64
-          install: mingw-w64-x86_64-gcc
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
       - run: npm ci
         working-directory: source
       - name: Verify release test coverage
@@ -128,7 +128,7 @@ jobs:
           $rustUpdate = Get-Content -LiteralPath 'source/rust/crates/vylite-platform/src/update.rs' -Raw
           $rustFeedMatch = [regex]::Match($rustUpdate, 'OFFICIAL_UPDATE_FEED_URL\s*:\s*&str\s*=\s*"([^"]+)"')
           if (!$rustFeedMatch.Success -or $rustFeedMatch.Groups[1].Value -cne $env:VYLITENEXT_UPDATE_FEED_URL) { throw 'Rust OFFICIAL_UPDATE_FEED_URL does not match VYLITENEXT_UPDATE_FEED_URL' }
-          $gcc = Join-Path $env:MSYS2_LOCATION 'mingw64\bin\gcc.exe'
+          $gcc = Join-Path $env:MSYS2_LOCATION 'ucrt64\bin\gcc.exe'
           if (!(Test-Path -LiteralPath $gcc)) { throw 'gcc.exe missing' }
           $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $gcc).Hash
           $nsisVersion = '3.13'
@@ -155,7 +155,15 @@ jobs:
             "VYLITENEXT_MEMORY_GUARD_CC_SHA256=$hash"
             "MAKENSIS_PATH=$makensis"
           ) | Add-Content -Path $env:GITHUB_ENV -Encoding utf8
+      - name: Check the UTC offset in license support text
+        working-directory: source
+        env:
+          TZ: UTC
+        run: |
+          node node_modules/tsx/dist/cli.mjs -e "import assert from 'node:assert/strict'; import { supportTime } from './src/shared/license-support'; const at = new Date('2026-12-23T14:05:00Z'); assert.equal(at.getTimezoneOffset(), 0); assert.equal(supportTime(at), '2026-12-23 14:05 +00:00')"
       - run: npm test
+        env:
+          TZ: Asia/Tokyo
         working-directory: source
       - run: npm run build
         working-directory: source
