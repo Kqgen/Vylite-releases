@@ -136,7 +136,12 @@ jobs:
           $nsisRoot = Join-Path $env:RUNNER_TEMP 'nsis'
           $nsisZip = Join-Path $nsisRoot "nsis-$nsisVersion.zip"
           New-Item -ItemType Directory -Force -Path $nsisRoot | Out-Null
-          Invoke-WebRequest -Uri "https://downloads.sourceforge.net/project/nsis/NSIS%203/$nsisVersion/nsis-$nsisVersion.zip" -OutFile $nsisZip -MaximumRedirection 10
+          $nsisPath = "project/nsis/NSIS%203/$nsisVersion/nsis-$nsisVersion.zip"
+          foreach ($mirror in @('downloads.sourceforge.net', 'pilotfiber.dl.sourceforge.net', 'phoenixnap.dl.sourceforge.net')) {
+            curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --output $nsisZip "https://$mirror/$nsisPath"
+            if ($LASTEXITCODE -eq 0 -and (Get-FileHash -Algorithm SHA256 -LiteralPath $nsisZip).Hash -ceq $nsisSha256) { break }
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS download failed' }
           $actualNsisSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $nsisZip).Hash
           if ($actualNsisSha256 -cne $nsisSha256) { throw "NSIS SHA-256 mismatch: $actualNsisSha256" }
           & (Join-Path $env:SystemRoot 'System32\tar.exe') -xf $nsisZip -C $nsisRoot
