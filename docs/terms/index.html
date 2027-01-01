@@ -31,7 +31,7 @@ article[hidden] { display: none; }
 <nav aria-label="Language"><a href="#ja" hreflang="ja" aria-current="true">日本語</a><a href="#en" hreflang="en">English</a><a href="#zh" hreflang="zh">中文</a><a href="#es" hreflang="es">Español</a><a href="#de" hreflang="de">Deutsch</a></nav>
 <article lang="ja" data-locale="ja">
 <h1>Vylite 利用規約</h1>
-<p class="updated">最終更新日: 2026年12月24日</p>
+<p class="updated">最終更新日: 2027年1月2日</p>
 <h2>第1条（定義）</h2>
 <p>本利用規約（以下「本規約」）は、Vylite（以下「本ソフトウェア」）の使用条件を定めるものです。ユーザーは、本ソフトウェアをインストール、使用することにより、本規約に同意したものとみなされます。</p>
 <h2>第2条（使用許諾）</h2>
@@ -73,15 +73,28 @@ article[hidden] { display: none; }
 <p>本ソフトウェアは、ライセンス認証および不正使用防止の目的で、ハードウェア識別情報、アプリケーションバージョン、ライセンスキーを認証サーバーに送信します。</p>
 <p>サーバー側ではIPアドレスが自動取得され、不正アクセス防止に使用されます。</p>
 <p>また、ライセンスの不正使用防止のため、システム時刻の巻き戻しを検知します（外部への送信はありません）。</p>
-<p>これらの情報は、ライセンス認証・不正使用防止の目的にのみ使用されます。</p>
+<p>この 5.1 の目的で送信・記録する情報は、ライセンス認証・不正使用防止の目的にのみ使用されます。5.2 のデータの使用目的は、5.2 に記載します。</p>
 <p>このほか、自動更新の確認のため GitHub のサーバーに、ネットワーク自動最適化の計測のため Cloudflare および Apple の速度計測サーバーに接続します。いずれも個人情報は送信しませんが、接続先には IP アドレスが伝わります。</p>
-<h3>5.2 収集しない情報</h3>
+<h3>5.2 動作の安定性に関するデータの送信</h3>
+<p>本ソフトウェアは、動作の安定性に関するデータ（以下「安定性データ」）をサーバーに送信します。不具合が起きる PC の構成と設定の組み合わせを見つけ、危険な設定の提供を止めるなど、本ソフトウェアを安全に提供し続けるために使用します。</p>
+<p>安定性データの送信は本ソフトウェアの利用に必須で、画面から停止することはできません。送信に同意できない場合、本ソフトウェアは利用できません。</p>
+<p>以下の情報を送信します。</p>
+<ul><li>CPU・GPU・マザーボードの名前と型番、メモリ容量、デスクトップ PC かノート PC か</li><li>GPU ドライバー、Windows、本ソフトウェアのバージョン</li><li>本ソフトウェアを使用した日付と、本ソフトウェアで適用している設定の識別番号</li><li>「自動最適化」を実行した日時と種類（FPS か遅延か）、その時に変更する設定の識別番号、結果（再起動の有無、Windows が記録した異常終了の種類を含む）</li><li>危険度の高い設定（「KAGENの最適化」の追加設定）を適用した日時と結果（再起動の有無、Windows が記録した異常終了の種類を含む）</li><li>Windows が異常停止した日時、停止コードと付随する数値の一部、停止時の記録に含まれるドライバーのファイル名、起動から停止までの時間</li></ul>
+<p>異常停止の記録には、本ソフトウェアを使い始める前に起きたものや、本ソフトウェアと関係のないものが含まれる場合があります。</p>
+<p>安定性データは起動時に送信し、利用中も定期的に送信します。送信できない場合は PC に保存し、後で送信します。危険度の高い設定は、適用の直前に送信できなければ適用できません。元に戻す操作は、送信できない場合でも使えます。</p>
+<p>ライセンスを確認するため、ライセンスキーと PC の識別情報も一緒に送信します。この 2 つは安定性データにはそのまま保存せず、元に戻せない形の識別子に変えて保存します。</p>
+<p>以下の情報は送信しません。</p>
+<ul><li>メモリダンプのファイルそのもの</li><li>メモリの内容</li><li>ファイルの場所</li><li>Windows のユーザー名</li><li>PC の名前</li></ul>
+<p>安定性データを集計した結果を、個人や個別の PC が分からない形で公開する場合があります。</p>
+<h3>5.3 収集しない情報</h3>
 <p>以下の情報は収集・送信されません。</p>
-<ul><li>個人を特定する情報（氏名、メールアドレス等）</li><li>ファイルやドキュメントの内容</li><li>ブラウザの閲覧履歴</li><li>キーボード入力内容</li><li>最適化設定の内容や使用状況</li></ul>
-<h3>5.3 データの保存期間</h3>
+<ul><li>個人を特定する情報（氏名、メールアドレス等）</li><li>ファイルやドキュメントの内容</li><li>ブラウザの閲覧履歴</li><li>キーボード入力内容</li><li>5.2 に記載したものを除く、最適化設定の内容や使用状況</li></ul>
+<h3>5.4 データの保存期間</h3>
 <p>認証サーバーに送信された情報は、ライセンスが有効な期間および無効化後合理的に必要な期間保存されます。</p>
-<h3>5.4 データの削除</h3>
+<p>安定性データは、統計の作成と安全性の判断に必要な期間保存されます。</p>
+<h3>5.5 データの削除</h3>
 <p>サーバー上のデータの削除を希望される場合は、BOOTH のショップメッセージ、または X（@Kagendayo）の DM からお問い合わせください（Gumroad で購入された場合は X の DM）。</p>
+<p>安定性データの削除を希望される場合は、対象のデータを特定するため、ライセンスキーをお知らせください。</p>
 <h2>第6条（知的財産権）</h2>
 <ol><li>本ソフトウェアに関するすべての知的財産権は開発者に帰属します</li><li>リバースエンジニアリング、逆コンパイル、逆アセンブルは禁止されています</li><li>ソースコードの改変、派生物の作成は許可されていません</li></ol>
 <h2>第7条（禁止事項）</h2>
@@ -111,7 +124,7 @@ article[hidden] { display: none; }
 </article>
 <article hidden lang="en" data-locale="en">
 <h1>Vylite Terms of Service</h1>
-<p class="updated">Last updated: December 24, 2026</p>
+<p class="updated">Last updated: January 2, 2027</p>
 <h2>Article 1 (Definitions)</h2>
 <p>These Terms of Service (the &quot;Terms&quot;) set out the conditions for using Vylite (the &quot;Software&quot;). By installing or using the Software, you agree to be bound by these Terms.</p>
 <h2>Article 2 (License)</h2>
@@ -153,15 +166,28 @@ article[hidden] { display: none; }
 <p>For license activation and abuse prevention, the Software sends hardware identification information, the application version and the license key to the activation server.</p>
 <p>The server automatically records the IP address and uses it to prevent unauthorised access.</p>
 <p>To prevent license abuse, the Software also detects when the system clock has been set back (nothing is sent externally for this).</p>
-<p>This information is used solely for license activation and abuse prevention.</p>
+<p>Information sent or recorded for the purposes of 5.1 is used solely for license activation and abuse prevention. The purposes of the data described in 5.2 are stated in 5.2.</p>
 <p>In addition, the Software connects to GitHub servers to check for updates and to Cloudflare and Apple speed-measurement servers during automatic network optimisation. No personal information is sent, but your IP address is visible to those servers.</p>
-<h3>5.2 Information that is not collected</h3>
+<h3>5.2 Sending of stability data</h3>
+<p>The Software sends data about how stably it and your PC run (&quot;Stability Data&quot;) to our server. We use it to find combinations of PC hardware and settings that cause problems and to keep providing the Software safely, for example by withdrawing dangerous settings.</p>
+<p>Sending Stability Data is required to use the Software and cannot be turned off in the app. If you do not agree to it being sent, you cannot use the Software.</p>
+<p>The following information is sent.</p>
+<ul><li>The names and model numbers of the CPU, GPU and motherboard, the memory capacity, and whether the PC is a desktop or a laptop</li><li>The versions of the GPU driver, Windows and the Software</li><li>The dates on which you used the Software and the identification numbers of the settings applied with it</li><li>For &quot;Auto optimize&quot;, when it was run, its type (FPS or latency), the identification numbers of the settings it changes, and the result, including whether the PC was restarted and the types of abnormal shutdown recorded by Windows</li><li>For high-risk settings (the extra settings in &quot;KAGEN optimization&quot;), when they were applied and the result, including whether the PC was restarted and the types of abnormal shutdown recorded by Windows</li><li>When Windows stopped abnormally, the stop code and some of the accompanying numbers, the names of the driver files in the record of the stop, and the time since startup</li></ul>
+<p>Records of abnormal stops may include ones that happened before you started using the Software or that have nothing to do with it.</p>
+<p>Stability Data is sent at startup and periodically while the Software is in use. If it cannot be sent, it is saved on your PC and sent later. High-risk settings cannot be applied if the data cannot be sent immediately beforehand. You can undo changes even when data cannot be sent.</p>
+<p>The license key and PC identification information are sent together with this data to check the license. In the Stability Data, these two are not stored as they are; they are converted into an identifier that cannot be reversed.</p>
+<p>The following information is not sent.</p>
+<ul><li>The memory dump files themselves</li><li>The contents of memory</li><li>File locations</li><li>Your Windows user name</li><li>The name of your PC</li></ul>
+<p>We may publish aggregated results of Stability Data in a form that does not identify individuals or individual PCs.</p>
+<h3>5.3 Information that is not collected</h3>
 <p>The following information is neither collected nor sent.</p>
-<ul><li>Personally identifiable information (name, e-mail address and so on)</li><li>The contents of files or documents</li><li>Browser history</li><li>Keyboard input</li><li>Your optimisation settings or usage patterns</li></ul>
-<h3>5.3 Retention period</h3>
+<ul><li>Personally identifiable information (name, e-mail address and so on)</li><li>The contents of files or documents</li><li>Browser history</li><li>Keyboard input</li><li>Your optimisation settings or usage patterns, except for the items described in 5.2</li></ul>
+<h3>5.4 Retention period</h3>
 <p>Information sent to the activation server is retained while the license is valid and for a reasonable period after it is invalidated.</p>
-<h3>5.4 Deletion of data</h3>
+<p>Stability Data is retained for as long as needed to compile statistics and assess safety.</p>
+<h3>5.5 Deletion of data</h3>
 <p>If you would like the data on the server deleted, please contact us through BOOTH shop messages or @Kagendayo on X by DM (use X DM if you purchased on Gumroad).</p>
+<p>If you would like Stability Data deleted, please include your license key so that we can identify the data concerned.</p>
 <h2>Article 6 (Intellectual property)</h2>
 <ol><li>All intellectual property rights in the Software belong to the developer</li><li>Reverse engineering, decompiling and disassembling are prohibited</li><li>Modifying the source code or creating derivative works is not permitted</li></ol>
 <h2>Article 7 (Prohibited conduct)</h2>
@@ -191,7 +217,7 @@ article[hidden] { display: none; }
 </article>
 <article hidden lang="zh" data-locale="zh">
 <h1>Vylite 使用条款</h1>
-<p class="updated">最后更新日期：2026年12月24日</p>
+<p class="updated">最后更新日期：2027年1月2日</p>
 <h2>第1条（定义）</h2>
 <p>本使用条款（以下称&quot;本条款&quot;）规定 Vylite（以下称&quot;本软件&quot;）的使用条件。用户一旦安装或使用本软件，即视为同意本条款。</p>
 <h2>第2条（使用许可）</h2>
@@ -233,15 +259,28 @@ article[hidden] { display: none; }
 <p>为进行许可证验证并防止未经授权的使用，本软件会向验证服务器发送硬件识别信息、应用程序版本和许可证密钥。</p>
 <p>服务器会自动记录 IP 地址，用于防止未经授权的访问。</p>
 <p>此外，为防止许可证被滥用，本软件会检测系统时间是否被回拨（不向外部发送任何信息）。</p>
-<p>这些信息仅用于许可证验证和防止未经授权的使用。</p>
+<p>为 5.1 所述目的而发送或记录的信息，仅用于许可证验证和防止未经授权的使用。5.2 所述数据的使用目的见 5.2。</p>
 <p>另外，本软件会为检查更新而连接 GitHub 服务器，并在网络自动优化的测量过程中连接 Cloudflare 和 Apple 的速度测量服务器。不发送个人信息，但对方服务器会获知您的 IP 地址。</p>
-<h3>5.2 不收集的信息</h3>
+<h3>5.2 运行稳定性数据的发送</h3>
+<p>本软件会向服务器发送与运行稳定性有关的数据（以下简称“稳定性数据”）。这些数据用于找出会引发问题的电脑配置与设置的组合，并通过停止提供危险设置等方式，持续安全地提供本软件。</p>
+<p>发送稳定性数据是使用本软件的必要条件，无法在界面中关闭。如不同意发送，则无法使用本软件。</p>
+<p>会发送以下信息。</p>
+<ul><li>CPU、GPU 和主板的名称与型号、内存容量，以及电脑是台式机还是笔记本</li><li>GPU 驱动程序、Windows 和本软件的版本</li><li>使用本软件的日期，以及通过本软件应用的设置的识别编号</li><li>运行“自动优化”的日期和时间、类型（FPS 或延迟）、当时更改的设置的识别编号及其结果（包括是否重启过，以及 Windows 记录的异常关机类型）</li><li>应用高风险设置（“KAGEN 优化”中的附加设置）的日期和时间及其结果（包括是否重启过，以及 Windows 记录的异常关机类型）</li><li>Windows 异常停止的日期和时间、停止代码及部分附带数值、停止记录中包含的驱动程序文件名，以及从启动到停止的时间</li></ul>
+<p>异常停止的记录中，可能包含开始使用本软件之前发生的情况，或与本软件无关的情况。</p>
+<p>稳定性数据会在启动时以及使用期间定期发送。无法发送时，会先保存在电脑上，稍后再发送。对于高风险设置，如果在应用前无法发送数据，则不能应用。即使无法发送数据，也可以执行还原操作。</p>
+<p>为确认许可证，许可证密钥和电脑的识别信息也会一并发送。这两项信息不会原样保存在稳定性数据中，而是转换为无法还原的标识符后保存。</p>
+<p>不会发送以下信息。</p>
+<ul><li>内存转储文件本身</li><li>内存中的内容</li><li>文件的位置</li><li>Windows 用户名</li><li>电脑的名称</li></ul>
+<p>我们可能会以无法识别个人或具体电脑的形式，公开稳定性数据的汇总结果。</p>
+<h3>5.3 不收集的信息</h3>
 <p>以下信息不会被收集或发送。</p>
-<ul><li>可识别个人身份的信息（姓名、电子邮件地址等）</li><li>文件或文档的内容</li><li>浏览器浏览历史</li><li>键盘输入内容</li><li>优化设置的内容或使用情况</li></ul>
-<h3>5.3 数据保存期限</h3>
+<ul><li>可识别个人身份的信息（姓名、电子邮件地址等）</li><li>文件或文档的内容</li><li>浏览器浏览历史</li><li>键盘输入内容</li><li>优化设置的内容或使用情况（5.2 所列内容除外）</li></ul>
+<h3>5.4 数据保存期限</h3>
 <p>发送到验证服务器的信息在许可证有效期间以及失效后合理必要的期间内保存。</p>
-<h3>5.4 数据删除</h3>
+<p>稳定性数据在编制统计和判断安全性所需的期间内保存。</p>
+<h3>5.5 数据删除</h3>
 <p>如希望删除服务器上的数据，请通过 BOOTH 店铺消息或 X（@Kagendayo）的私信联系我们（在 Gumroad 购买的用户请通过 X 私信）。</p>
+<p>如希望删除稳定性数据，请告知您的许可证密钥，以便我们确定相应的数据。</p>
 <h2>第6条（知识产权）</h2>
 <ol><li>本软件的所有知识产权归开发者所有</li><li>禁止逆向工程、反编译和反汇编</li><li>不允许修改源代码或创建衍生作品</li></ol>
 <h2>第7条（禁止事项）</h2>
@@ -271,7 +310,7 @@ article[hidden] { display: none; }
 </article>
 <article hidden lang="es" data-locale="es">
 <h1>Términos de uso de Vylite</h1>
-<p class="updated">Última actualización: 24 de diciembre de 2026</p>
+<p class="updated">Última actualización: 2 de enero de 2027</p>
 <h2>Artículo 1 (Definiciones)</h2>
 <p>Estos Términos de uso (los &quot;Términos&quot;) establecen las condiciones de uso de Vylite (el &quot;Software&quot;). Al instalar o utilizar el Software, el usuario acepta quedar vinculado por estos Términos.</p>
 <h2>Artículo 2 (Licencia)</h2>
@@ -313,15 +352,28 @@ article[hidden] { display: none; }
 <p>Para activar la licencia y prevenir el uso no autorizado, el Software envía al servidor de activación información de identificación del hardware, la versión de la aplicación y la clave de licencia.</p>
 <p>El servidor registra automáticamente la dirección IP y la utiliza para prevenir accesos no autorizados.</p>
 <p>Además, para evitar el uso indebido de la licencia, el Software detecta si el reloj del sistema se ha retrasado (no se envía nada al exterior para ello).</p>
-<p>Esta información se utiliza exclusivamente para la activación de la licencia y la prevención del uso no autorizado.</p>
+<p>La información enviada o registrada para los fines del apartado 5.1 se utiliza exclusivamente para la activación de la licencia y la prevención del uso no autorizado. La finalidad de los datos descritos en el apartado 5.2 se indica en ese mismo apartado.</p>
 <p>Asimismo, el Software se conecta a los servidores de GitHub para comprobar actualizaciones y a los servidores de medición de velocidad de Cloudflare y Apple durante la optimización automática de la red. No se envía información personal, pero su dirección IP es visible para dichos servidores.</p>
-<h3>5.2 Información que no se recopila</h3>
+<h3>5.2 Envío de datos de estabilidad</h3>
+<p>El Software envía a nuestro servidor datos sobre la estabilidad del funcionamiento (los «Datos de estabilidad»). Los usamos para encontrar las combinaciones de hardware y ajustes que causan problemas y para seguir ofreciendo el Software de forma segura, por ejemplo, retirando los ajustes peligrosos.</p>
+<p>El envío de los Datos de estabilidad es obligatorio para usar el Software y no se puede desactivar en la aplicación. Si no acepta este envío, no podrá usar el Software.</p>
+<p>Se envía la siguiente información.</p>
+<ul><li>Los nombres y modelos de la CPU, la GPU y la placa base, la capacidad de memoria y si el PC es de sobremesa o portátil</li><li>Las versiones del controlador de la GPU, de Windows y del Software</li><li>Las fechas en que se usó el Software y los números de identificación de los ajustes aplicados con él</li><li>En el caso de la «Optimización automática», la fecha y hora en que se ejecutó, su tipo (FPS o latencia), los números de identificación de los ajustes que cambia y el resultado, incluidos si se reinició el PC y los tipos de apagado anómalo registrados por Windows</li><li>En el caso de los ajustes de alto riesgo (los ajustes adicionales de «Optimización de KAGEN»), la fecha y hora en que se aplicaron y el resultado, incluidos si se reinició el PC y los tipos de apagado anómalo registrados por Windows</li><li>La fecha y hora en que Windows se detuvo de forma anómala, el código de detención y parte de los números que lo acompañan, los nombres de los archivos de controladores que figuran en el registro de la detención y el tiempo transcurrido desde el arranque</li></ul>
+<p>Los registros de detenciones anómalas pueden incluir algunas ocurridas antes de empezar a usar el Software o que no tengan relación con él.</p>
+<p>Los Datos de estabilidad se envían al iniciar el Software y periódicamente mientras se usa. Si no se pueden enviar, se guardan en el PC y se envían más tarde. Los ajustes de alto riesgo no se pueden aplicar si los datos no pueden enviarse justo antes. Puede deshacer los cambios aunque no se puedan enviar los datos.</p>
+<p>Para comprobar la licencia, también se envían la clave de licencia y la información de identificación del PC. En los Datos de estabilidad, estos dos elementos no se guardan tal cual, sino convertidos en un identificador irreversible.</p>
+<p>No se envía la siguiente información.</p>
+<ul><li>Los archivos de volcado de memoria en sí</li><li>El contenido de la memoria</li><li>La ubicación de los archivos</li><li>El nombre de usuario de Windows</li><li>El nombre del PC</li></ul>
+<p>Podemos publicar resultados agregados de los Datos de estabilidad de forma que no se identifique a personas ni a equipos concretos.</p>
+<h3>5.3 Información que no se recopila</h3>
 <p>La siguiente información no se recopila ni se envía.</p>
-<ul><li>Información de identificación personal (nombre, dirección de correo electrónico, etc.)</li><li>Contenido de archivos o documentos</li><li>Historial de navegación</li><li>Pulsaciones de teclado</li><li>Contenido de la configuración de optimización o datos de uso</li></ul>
-<h3>5.3 Periodo de conservación</h3>
+<ul><li>Información de identificación personal (nombre, dirección de correo electrónico, etc.)</li><li>Contenido de archivos o documentos</li><li>Historial de navegación</li><li>Pulsaciones de teclado</li><li>Contenido de la configuración de optimización o datos de uso, salvo lo indicado en el apartado 5.2</li></ul>
+<h3>5.4 Periodo de conservación</h3>
 <p>La información enviada al servidor de activación se conserva mientras la licencia sea válida y durante un periodo razonablemente necesario tras su invalidación.</p>
-<h3>5.4 Eliminación de datos</h3>
+<p>Los Datos de estabilidad se conservan durante el tiempo necesario para elaborar estadísticas y evaluar la seguridad.</p>
+<h3>5.5 Eliminación de datos</h3>
 <p>Si desea que se eliminen los datos del servidor, póngase en contacto con nosotros a través de la mensajería de la tienda de BOOTH o de un mensaje directo a @Kagendayo en X (si compró en Gumroad, use el mensaje directo de X).</p>
+<p>Si desea que se eliminen los Datos de estabilidad, indique su clave de licencia para que podamos identificar los datos correspondientes.</p>
 <h2>Artículo 6 (Propiedad intelectual)</h2>
 <ol><li>Todos los derechos de propiedad intelectual sobre el Software pertenecen al desarrollador</li><li>Se prohíbe la ingeniería inversa, la descompilación y el desensamblado</li><li>No se permite modificar el código fuente ni crear obras derivadas</li></ol>
 <h2>Artículo 7 (Conductas prohibidas)</h2>
@@ -351,7 +403,7 @@ article[hidden] { display: none; }
 </article>
 <article hidden lang="de" data-locale="de">
 <h1>Vylite Nutzungsbedingungen</h1>
-<p class="updated">Zuletzt aktualisiert: 24. Dezember 2026</p>
+<p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
 <h2>Artikel 1 (Begriffsbestimmungen)</h2>
 <p>Diese Nutzungsbedingungen (die &quot;Bedingungen&quot;) regeln die Nutzung von Vylite (die &quot;Software&quot;). Mit der Installation oder Nutzung der Software erklären Sie sich mit diesen Bedingungen einverstanden.</p>
 <h2>Artikel 2 (Lizenz)</h2>
@@ -393,15 +445,28 @@ article[hidden] { display: none; }
 <p>Zur Lizenzaktivierung und zur Verhinderung unbefugter Nutzung übermittelt die Software Hardware-Identifikationsdaten, die Anwendungsversion und den Lizenzschlüssel an den Aktivierungsserver.</p>
 <p>Der Server erfasst automatisch die IP-Adresse und verwendet sie zur Abwehr unbefugter Zugriffe.</p>
 <p>Zur Verhinderung von Lizenzmissbrauch erkennt die Software außerdem, wenn die Systemzeit zurückgestellt wurde (dafür wird nichts nach außen übermittelt).</p>
-<p>Diese Daten werden ausschließlich zur Lizenzaktivierung und zur Verhinderung unbefugter Nutzung verwendet.</p>
+<p>Die für die Zwecke von 5.1 übermittelten oder erfassten Daten werden ausschließlich zur Lizenzaktivierung und zur Verhinderung unbefugter Nutzung verwendet. Die Zwecke der in 5.2 beschriebenen Daten sind in 5.2 angegeben.</p>
 <p>Darüber hinaus verbindet sich die Software zur Update-Prüfung mit Servern von GitHub sowie während der automatischen Netzwerkoptimierung mit Geschwindigkeitsmessservern von Cloudflare und Apple. Es werden keine personenbezogenen Daten übermittelt, Ihre IP-Adresse ist diesen Servern jedoch sichtbar.</p>
-<h3>5.2 Nicht erhobene Daten</h3>
+<h3>5.2 Übermittlung von Stabilitätsdaten</h3>
+<p>Die Software übermittelt Daten zur Stabilität des Betriebs („Stabilitätsdaten“) an unseren Server. Wir verwenden sie, um Kombinationen aus PC-Hardware und Einstellungen zu finden, bei denen Probleme auftreten, und um die Software weiterhin sicher anbieten zu können, zum Beispiel indem wir gefährliche Einstellungen zurückziehen.</p>
+<p>Die Übermittlung der Stabilitätsdaten ist für die Nutzung der Software erforderlich und kann in der App nicht abgeschaltet werden. Wenn Sie damit nicht einverstanden sind, können Sie die Software nicht nutzen.</p>
+<p>Die folgenden Daten werden übermittelt.</p>
+<ul><li>Namen und Modellbezeichnungen von CPU, GPU und Mainboard, die Größe des Arbeitsspeichers sowie die Angabe, ob es sich um einen Desktop-PC oder ein Notebook handelt</li><li>Die Versionen des GPU-Treibers, von Windows und der Software</li><li>Die Tage, an denen die Software genutzt wurde, und die Kennnummern der Einstellungen, die mit der Software angewendet sind</li><li>Für die „Auto-Optimierung“: wann sie ausgeführt wurde, ihre Art (FPS oder Latenz), die Kennnummern der dabei geänderten Einstellungen und das Ergebnis, einschließlich der Angabe, ob der PC neu gestartet wurde, und der von Windows aufgezeichneten Arten des unerwarteten Herunterfahrens</li><li>Für risikoreiche Einstellungen (die zusätzlichen Einstellungen der „KAGEN-Optimierung“): wann sie angewendet wurden und mit welchem Ergebnis, einschließlich der Angabe, ob der PC neu gestartet wurde, und der von Windows aufgezeichneten Arten des unerwarteten Herunterfahrens</li><li>Wann Windows unerwartet angehalten wurde, der Stoppcode und ein Teil der zugehörigen Zahlenwerte, die Namen der in der Aufzeichnung enthaltenen Treiberdateien sowie die Zeit seit dem Start</li></ul>
+<p>Die Aufzeichnungen können auch Abstürze enthalten, die vor der ersten Nutzung der Software aufgetreten sind oder nichts mit der Software zu tun haben.</p>
+<p>Stabilitätsdaten werden beim Start und während der Nutzung in regelmäßigen Abständen übermittelt. Ist das nicht möglich, werden sie auf dem PC gespeichert und später übermittelt. Risikoreiche Einstellungen können nicht angewendet werden, wenn die Daten unmittelbar davor nicht gesendet werden können. Sie können Änderungen rückgängig machen, auch wenn keine Daten gesendet werden können.</p>
+<p>Zur Prüfung der Lizenz werden auch der Lizenzschlüssel und Identifikationsdaten des PCs übermittelt. In den Stabilitätsdaten werden diese beiden Angaben nicht unverändert gespeichert, sondern in eine nicht zurückrechenbare Kennung umgewandelt.</p>
+<p>Die folgenden Daten werden nicht übermittelt.</p>
+<ul><li>Die Speicherabbilddateien selbst</li><li>Inhalte des Arbeitsspeichers</li><li>Speicherorte von Dateien</li><li>Ihr Windows-Benutzername</li><li>Der Name Ihres PCs</li></ul>
+<p>Wir können zusammengefasste Ergebnisse der Stabilitätsdaten in einer Form veröffentlichen, die keine Rückschlüsse auf Personen oder einzelne PCs zulässt.</p>
+<h3>5.3 Nicht erhobene Daten</h3>
 <p>Die folgenden Daten werden weder erhoben noch übermittelt.</p>
-<ul><li>Personenbezogene Daten (Name, E-Mail-Adresse usw.)</li><li>Inhalte von Dateien oder Dokumenten</li><li>Browserverlauf</li><li>Tastatureingaben</li><li>Inhalte der Optimierungseinstellungen oder Nutzungsdaten</li></ul>
-<h3>5.3 Speicherdauer</h3>
+<ul><li>Personenbezogene Daten (Name, E-Mail-Adresse usw.)</li><li>Inhalte von Dateien oder Dokumenten</li><li>Browserverlauf</li><li>Tastatureingaben</li><li>Inhalte der Optimierungseinstellungen oder Nutzungsdaten, mit Ausnahme der in 5.2 genannten Daten</li></ul>
+<h3>5.4 Speicherdauer</h3>
 <p>An den Aktivierungsserver übermittelte Daten werden für die Gültigkeitsdauer der Lizenz und für einen angemessenen Zeitraum nach deren Ungültigwerden gespeichert.</p>
-<h3>5.4 Löschung von Daten</h3>
+<p>Stabilitätsdaten werden so lange gespeichert, wie es zur Erstellung von Statistiken und zur Beurteilung der Sicherheit erforderlich ist.</p>
+<h3>5.5 Löschung von Daten</h3>
 <p>Wenn Sie die Löschung Ihrer Daten auf dem Server wünschen, kontaktieren Sie uns bitte über die Nachrichtenfunktion des BOOTH-Shops oder per DM an @Kagendayo auf X (bei einem Kauf über Gumroad bitte per DM auf X).</p>
+<p>Wenn Sie die Löschung der Stabilitätsdaten wünschen, geben Sie bitte Ihren Lizenzschlüssel an, damit wir die betreffenden Daten zuordnen können.</p>
 <h2>Artikel 6 (Geistiges Eigentum)</h2>
 <ol><li>Alle Rechte am geistigen Eigentum an der Software liegen beim Entwickler</li><li>Reverse Engineering, Dekompilierung und Disassemblierung sind untersagt</li><li>Das Verändern des Quellcodes und das Erstellen abgeleiteter Werke sind nicht gestattet</li></ol>
 <h2>Artikel 7 (Verbotene Handlungen)</h2>

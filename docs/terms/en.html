@@ -31,7 +31,7 @@ article[hidden] { display: none; }
 <nav aria-label="Language"><a href="ja.html" hreflang="ja">日本語</a><a href="en.html" hreflang="en" aria-current="true">English</a><a href="zh.html" hreflang="zh">中文</a><a href="es.html" hreflang="es">Español</a><a href="de.html" hreflang="de">Deutsch</a></nav>
 <article lang="en" data-locale="en">
 <h1>Vylite Terms of Service</h1>
-<p class="updated">Last updated: December 24, 2026</p>
+<p class="updated">Last updated: January 2, 2027</p>
 <h2>Article 1 (Definitions)</h2>
 <p>These Terms of Service (the &quot;Terms&quot;) set out the conditions for using Vylite (the &quot;Software&quot;). By installing or using the Software, you agree to be bound by these Terms.</p>
 <h2>Article 2 (License)</h2>
@@ -73,15 +73,28 @@ article[hidden] { display: none; }
 <p>For license activation and abuse prevention, the Software sends hardware identification information, the application version and the license key to the activation server.</p>
 <p>The server automatically records the IP address and uses it to prevent unauthorised access.</p>
 <p>To prevent license abuse, the Software also detects when the system clock has been set back (nothing is sent externally for this).</p>
-<p>This information is used solely for license activation and abuse prevention.</p>
+<p>Information sent or recorded for the purposes of 5.1 is used solely for license activation and abuse prevention. The purposes of the data described in 5.2 are stated in 5.2.</p>
 <p>In addition, the Software connects to GitHub servers to check for updates and to Cloudflare and Apple speed-measurement servers during automatic network optimisation. No personal information is sent, but your IP address is visible to those servers.</p>
-<h3>5.2 Information that is not collected</h3>
+<h3>5.2 Sending of stability data</h3>
+<p>The Software sends data about how stably it and your PC run (&quot;Stability Data&quot;) to our server. We use it to find combinations of PC hardware and settings that cause problems and to keep providing the Software safely, for example by withdrawing dangerous settings.</p>
+<p>Sending Stability Data is required to use the Software and cannot be turned off in the app. If you do not agree to it being sent, you cannot use the Software.</p>
+<p>The following information is sent.</p>
+<ul><li>The names and model numbers of the CPU, GPU and motherboard, the memory capacity, and whether the PC is a desktop or a laptop</li><li>The versions of the GPU driver, Windows and the Software</li><li>The dates on which you used the Software and the identification numbers of the settings applied with it</li><li>For &quot;Auto optimize&quot;, when it was run, its type (FPS or latency), the identification numbers of the settings it changes, and the result, including whether the PC was restarted and the types of abnormal shutdown recorded by Windows</li><li>For high-risk settings (the extra settings in &quot;KAGEN optimization&quot;), when they were applied and the result, including whether the PC was restarted and the types of abnormal shutdown recorded by Windows</li><li>When Windows stopped abnormally, the stop code and some of the accompanying numbers, the names of the driver files in the record of the stop, and the time since startup</li></ul>
+<p>Records of abnormal stops may include ones that happened before you started using the Software or that have nothing to do with it.</p>
+<p>Stability Data is sent at startup and periodically while the Software is in use. If it cannot be sent, it is saved on your PC and sent later. High-risk settings cannot be applied if the data cannot be sent immediately beforehand. You can undo changes even when data cannot be sent.</p>
+<p>The license key and PC identification information are sent together with this data to check the license. In the Stability Data, these two are not stored as they are; they are converted into an identifier that cannot be reversed.</p>
+<p>The following information is not sent.</p>
+<ul><li>The memory dump files themselves</li><li>The contents of memory</li><li>File locations</li><li>Your Windows user name</li><li>The name of your PC</li></ul>
+<p>We may publish aggregated results of Stability Data in a form that does not identify individuals or individual PCs.</p>
+<h3>5.3 Information that is not collected</h3>
 <p>The following information is neither collected nor sent.</p>
-<ul><li>Personally identifiable information (name, e-mail address and so on)</li><li>The contents of files or documents</li><li>Browser history</li><li>Keyboard input</li><li>Your optimisation settings or usage patterns</li></ul>
-<h3>5.3 Retention period</h3>
+<ul><li>Personally identifiable information (name, e-mail address and so on)</li><li>The contents of files or documents</li><li>Browser history</li><li>Keyboard input</li><li>Your optimisation settings or usage patterns, except for the items described in 5.2</li></ul>
+<h3>5.4 Retention period</h3>
 <p>Information sent to the activation server is retained while the license is valid and for a reasonable period after it is invalidated.</p>
-<h3>5.4 Deletion of data</h3>
+<p>Stability Data is retained for as long as needed to compile statistics and assess safety.</p>
+<h3>5.5 Deletion of data</h3>
 <p>If you would like the data on the server deleted, please contact us through BOOTH shop messages or @Kagendayo on X by DM (use X DM if you purchased on Gumroad).</p>
+<p>If you would like Stability Data deleted, please include your license key so that we can identify the data concerned.</p>
 <h2>Article 6 (Intellectual property)</h2>
 <ol><li>All intellectual property rights in the Software belong to the developer</li><li>Reverse engineering, decompiling and disassembling are prohibited</li><li>Modifying the source code or creating derivative works is not permitted</li></ol>
 <h2>Article 7 (Prohibited conduct)</h2>

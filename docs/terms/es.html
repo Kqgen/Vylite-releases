@@ -31,7 +31,7 @@ article[hidden] { display: none; }
 <nav aria-label="Language"><a href="ja.html" hreflang="ja">日本語</a><a href="en.html" hreflang="en">English</a><a href="zh.html" hreflang="zh">中文</a><a href="es.html" hreflang="es" aria-current="true">Español</a><a href="de.html" hreflang="de">Deutsch</a></nav>
 <article lang="es" data-locale="es">
 <h1>Términos de uso de Vylite</h1>
-<p class="updated">Última actualización: 24 de diciembre de 2026</p>
+<p class="updated">Última actualización: 2 de enero de 2027</p>
 <h2>Artículo 1 (Definiciones)</h2>
 <p>Estos Términos de uso (los &quot;Términos&quot;) establecen las condiciones de uso de Vylite (el &quot;Software&quot;). Al instalar o utilizar el Software, el usuario acepta quedar vinculado por estos Términos.</p>
 <h2>Artículo 2 (Licencia)</h2>
@@ -73,15 +73,28 @@ article[hidden] { display: none; }
 <p>Para activar la licencia y prevenir el uso no autorizado, el Software envía al servidor de activación información de identificación del hardware, la versión de la aplicación y la clave de licencia.</p>
 <p>El servidor registra automáticamente la dirección IP y la utiliza para prevenir accesos no autorizados.</p>
 <p>Además, para evitar el uso indebido de la licencia, el Software detecta si el reloj del sistema se ha retrasado (no se envía nada al exterior para ello).</p>
-<p>Esta información se utiliza exclusivamente para la activación de la licencia y la prevención del uso no autorizado.</p>
+<p>La información enviada o registrada para los fines del apartado 5.1 se utiliza exclusivamente para la activación de la licencia y la prevención del uso no autorizado. La finalidad de los datos descritos en el apartado 5.2 se indica en ese mismo apartado.</p>
 <p>Asimismo, el Software se conecta a los servidores de GitHub para comprobar actualizaciones y a los servidores de medición de velocidad de Cloudflare y Apple durante la optimización automática de la red. No se envía información personal, pero su dirección IP es visible para dichos servidores.</p>
-<h3>5.2 Información que no se recopila</h3>
+<h3>5.2 Envío de datos de estabilidad</h3>
+<p>El Software envía a nuestro servidor datos sobre la estabilidad del funcionamiento (los «Datos de estabilidad»). Los usamos para encontrar las combinaciones de hardware y ajustes que causan problemas y para seguir ofreciendo el Software de forma segura, por ejemplo, retirando los ajustes peligrosos.</p>
+<p>El envío de los Datos de estabilidad es obligatorio para usar el Software y no se puede desactivar en la aplicación. Si no acepta este envío, no podrá usar el Software.</p>
+<p>Se envía la siguiente información.</p>
+<ul><li>Los nombres y modelos de la CPU, la GPU y la placa base, la capacidad de memoria y si el PC es de sobremesa o portátil</li><li>Las versiones del controlador de la GPU, de Windows y del Software</li><li>Las fechas en que se usó el Software y los números de identificación de los ajustes aplicados con él</li><li>En el caso de la «Optimización automática», la fecha y hora en que se ejecutó, su tipo (FPS o latencia), los números de identificación de los ajustes que cambia y el resultado, incluidos si se reinició el PC y los tipos de apagado anómalo registrados por Windows</li><li>En el caso de los ajustes de alto riesgo (los ajustes adicionales de «Optimización de KAGEN»), la fecha y hora en que se aplicaron y el resultado, incluidos si se reinició el PC y los tipos de apagado anómalo registrados por Windows</li><li>La fecha y hora en que Windows se detuvo de forma anómala, el código de detención y parte de los números que lo acompañan, los nombres de los archivos de controladores que figuran en el registro de la detención y el tiempo transcurrido desde el arranque</li></ul>
+<p>Los registros de detenciones anómalas pueden incluir algunas ocurridas antes de empezar a usar el Software o que no tengan relación con él.</p>
+<p>Los Datos de estabilidad se envían al iniciar el Software y periódicamente mientras se usa. Si no se pueden enviar, se guardan en el PC y se envían más tarde. Los ajustes de alto riesgo no se pueden aplicar si los datos no pueden enviarse justo antes. Puede deshacer los cambios aunque no se puedan enviar los datos.</p>
+<p>Para comprobar la licencia, también se envían la clave de licencia y la información de identificación del PC. En los Datos de estabilidad, estos dos elementos no se guardan tal cual, sino convertidos en un identificador irreversible.</p>
+<p>No se envía la siguiente información.</p>
+<ul><li>Los archivos de volcado de memoria en sí</li><li>El contenido de la memoria</li><li>La ubicación de los archivos</li><li>El nombre de usuario de Windows</li><li>El nombre del PC</li></ul>
+<p>Podemos publicar resultados agregados de los Datos de estabilidad de forma que no se identifique a personas ni a equipos concretos.</p>
+<h3>5.3 Información que no se recopila</h3>
 <p>La siguiente información no se recopila ni se envía.</p>
-<ul><li>Información de identificación personal (nombre, dirección de correo electrónico, etc.)</li><li>Contenido de archivos o documentos</li><li>Historial de navegación</li><li>Pulsaciones de teclado</li><li>Contenido de la configuración de optimización o datos de uso</li></ul>
-<h3>5.3 Periodo de conservación</h3>
+<ul><li>Información de identificación personal (nombre, dirección de correo electrónico, etc.)</li><li>Contenido de archivos o documentos</li><li>Historial de navegación</li><li>Pulsaciones de teclado</li><li>Contenido de la configuración de optimización o datos de uso, salvo lo indicado en el apartado 5.2</li></ul>
+<h3>5.4 Periodo de conservación</h3>
 <p>La información enviada al servidor de activación se conserva mientras la licencia sea válida y durante un periodo razonablemente necesario tras su invalidación.</p>
-<h3>5.4 Eliminación de datos</h3>
+<p>Los Datos de estabilidad se conservan durante el tiempo necesario para elaborar estadísticas y evaluar la seguridad.</p>
+<h3>5.5 Eliminación de datos</h3>
 <p>Si desea que se eliminen los datos del servidor, póngase en contacto con nosotros a través de la mensajería de la tienda de BOOTH o de un mensaje directo a @Kagendayo en X (si compró en Gumroad, use el mensaje directo de X).</p>
+<p>Si desea que se eliminen los Datos de estabilidad, indique su clave de licencia para que podamos identificar los datos correspondientes.</p>
 <h2>Artículo 6 (Propiedad intelectual)</h2>
 <ol><li>Todos los derechos de propiedad intelectual sobre el Software pertenecen al desarrollador</li><li>Se prohíbe la ingeniería inversa, la descompilación y el desensamblado</li><li>No se permite modificar el código fuente ni crear obras derivadas</li></ol>
 <h2>Artículo 7 (Conductas prohibidas)</h2>

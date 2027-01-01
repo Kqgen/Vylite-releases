@@ -31,7 +31,7 @@ article[hidden] { display: none; }
 <nav aria-label="Language"><a href="ja.html" hreflang="ja">日本語</a><a href="en.html" hreflang="en">English</a><a href="zh.html" hreflang="zh">中文</a><a href="es.html" hreflang="es">Español</a><a href="de.html" hreflang="de" aria-current="true">Deutsch</a></nav>
 <article lang="de" data-locale="de">
 <h1>Vylite Nutzungsbedingungen</h1>
-<p class="updated">Zuletzt aktualisiert: 24. Dezember 2026</p>
+<p class="updated">Zuletzt aktualisiert: 2. Januar 2027</p>
 <h2>Artikel 1 (Begriffsbestimmungen)</h2>
 <p>Diese Nutzungsbedingungen (die &quot;Bedingungen&quot;) regeln die Nutzung von Vylite (die &quot;Software&quot;). Mit der Installation oder Nutzung der Software erklären Sie sich mit diesen Bedingungen einverstanden.</p>
 <h2>Artikel 2 (Lizenz)</h2>
@@ -73,15 +73,28 @@ article[hidden] { display: none; }
 <p>Zur Lizenzaktivierung und zur Verhinderung unbefugter Nutzung übermittelt die Software Hardware-Identifikationsdaten, die Anwendungsversion und den Lizenzschlüssel an den Aktivierungsserver.</p>
 <p>Der Server erfasst automatisch die IP-Adresse und verwendet sie zur Abwehr unbefugter Zugriffe.</p>
 <p>Zur Verhinderung von Lizenzmissbrauch erkennt die Software außerdem, wenn die Systemzeit zurückgestellt wurde (dafür wird nichts nach außen übermittelt).</p>
-<p>Diese Daten werden ausschließlich zur Lizenzaktivierung und zur Verhinderung unbefugter Nutzung verwendet.</p>
+<p>Die für die Zwecke von 5.1 übermittelten oder erfassten Daten werden ausschließlich zur Lizenzaktivierung und zur Verhinderung unbefugter Nutzung verwendet. Die Zwecke der in 5.2 beschriebenen Daten sind in 5.2 angegeben.</p>
 <p>Darüber hinaus verbindet sich die Software zur Update-Prüfung mit Servern von GitHub sowie während der automatischen Netzwerkoptimierung mit Geschwindigkeitsmessservern von Cloudflare und Apple. Es werden keine personenbezogenen Daten übermittelt, Ihre IP-Adresse ist diesen Servern jedoch sichtbar.</p>
-<h3>5.2 Nicht erhobene Daten</h3>
+<h3>5.2 Übermittlung von Stabilitätsdaten</h3>
+<p>Die Software übermittelt Daten zur Stabilität des Betriebs („Stabilitätsdaten“) an unseren Server. Wir verwenden sie, um Kombinationen aus PC-Hardware und Einstellungen zu finden, bei denen Probleme auftreten, und um die Software weiterhin sicher anbieten zu können, zum Beispiel indem wir gefährliche Einstellungen zurückziehen.</p>
+<p>Die Übermittlung der Stabilitätsdaten ist für die Nutzung der Software erforderlich und kann in der App nicht abgeschaltet werden. Wenn Sie damit nicht einverstanden sind, können Sie die Software nicht nutzen.</p>
+<p>Die folgenden Daten werden übermittelt.</p>
+<ul><li>Namen und Modellbezeichnungen von CPU, GPU und Mainboard, die Größe des Arbeitsspeichers sowie die Angabe, ob es sich um einen Desktop-PC oder ein Notebook handelt</li><li>Die Versionen des GPU-Treibers, von Windows und der Software</li><li>Die Tage, an denen die Software genutzt wurde, und die Kennnummern der Einstellungen, die mit der Software angewendet sind</li><li>Für die „Auto-Optimierung“: wann sie ausgeführt wurde, ihre Art (FPS oder Latenz), die Kennnummern der dabei geänderten Einstellungen und das Ergebnis, einschließlich der Angabe, ob der PC neu gestartet wurde, und der von Windows aufgezeichneten Arten des unerwarteten Herunterfahrens</li><li>Für risikoreiche Einstellungen (die zusätzlichen Einstellungen der „KAGEN-Optimierung“): wann sie angewendet wurden und mit welchem Ergebnis, einschließlich der Angabe, ob der PC neu gestartet wurde, und der von Windows aufgezeichneten Arten des unerwarteten Herunterfahrens</li><li>Wann Windows unerwartet angehalten wurde, der Stoppcode und ein Teil der zugehörigen Zahlenwerte, die Namen der in der Aufzeichnung enthaltenen Treiberdateien sowie die Zeit seit dem Start</li></ul>
+<p>Die Aufzeichnungen können auch Abstürze enthalten, die vor der ersten Nutzung der Software aufgetreten sind oder nichts mit der Software zu tun haben.</p>
+<p>Stabilitätsdaten werden beim Start und während der Nutzung in regelmäßigen Abständen übermittelt. Ist das nicht möglich, werden sie auf dem PC gespeichert und später übermittelt. Risikoreiche Einstellungen können nicht angewendet werden, wenn die Daten unmittelbar davor nicht gesendet werden können. Sie können Änderungen rückgängig machen, auch wenn keine Daten gesendet werden können.</p>
+<p>Zur Prüfung der Lizenz werden auch der Lizenzschlüssel und Identifikationsdaten des PCs übermittelt. In den Stabilitätsdaten werden diese beiden Angaben nicht unverändert gespeichert, sondern in eine nicht zurückrechenbare Kennung umgewandelt.</p>
+<p>Die folgenden Daten werden nicht übermittelt.</p>
+<ul><li>Die Speicherabbilddateien selbst</li><li>Inhalte des Arbeitsspeichers</li><li>Speicherorte von Dateien</li><li>Ihr Windows-Benutzername</li><li>Der Name Ihres PCs</li></ul>
+<p>Wir können zusammengefasste Ergebnisse der Stabilitätsdaten in einer Form veröffentlichen, die keine Rückschlüsse auf Personen oder einzelne PCs zulässt.</p>
+<h3>5.3 Nicht erhobene Daten</h3>
 <p>Die folgenden Daten werden weder erhoben noch übermittelt.</p>
-<ul><li>Personenbezogene Daten (Name, E-Mail-Adresse usw.)</li><li>Inhalte von Dateien oder Dokumenten</li><li>Browserverlauf</li><li>Tastatureingaben</li><li>Inhalte der Optimierungseinstellungen oder Nutzungsdaten</li></ul>
-<h3>5.3 Speicherdauer</h3>
+<ul><li>Personenbezogene Daten (Name, E-Mail-Adresse usw.)</li><li>Inhalte von Dateien oder Dokumenten</li><li>Browserverlauf</li><li>Tastatureingaben</li><li>Inhalte der Optimierungseinstellungen oder Nutzungsdaten, mit Ausnahme der in 5.2 genannten Daten</li></ul>
+<h3>5.4 Speicherdauer</h3>
 <p>An den Aktivierungsserver übermittelte Daten werden für die Gültigkeitsdauer der Lizenz und für einen angemessenen Zeitraum nach deren Ungültigwerden gespeichert.</p>
-<h3>5.4 Löschung von Daten</h3>
+<p>Stabilitätsdaten werden so lange gespeichert, wie es zur Erstellung von Statistiken und zur Beurteilung der Sicherheit erforderlich ist.</p>
+<h3>5.5 Löschung von Daten</h3>
 <p>Wenn Sie die Löschung Ihrer Daten auf dem Server wünschen, kontaktieren Sie uns bitte über die Nachrichtenfunktion des BOOTH-Shops oder per DM an @Kagendayo auf X (bei einem Kauf über Gumroad bitte per DM auf X).</p>
+<p>Wenn Sie die Löschung der Stabilitätsdaten wünschen, geben Sie bitte Ihren Lizenzschlüssel an, damit wir die betreffenden Daten zuordnen können.</p>
 <h2>Artikel 6 (Geistiges Eigentum)</h2>
 <ol><li>Alle Rechte am geistigen Eigentum an der Software liegen beim Entwickler</li><li>Reverse Engineering, Dekompilierung und Disassemblierung sind untersagt</li><li>Das Verändern des Quellcodes und das Erstellen abgeleiteter Werke sind nicht gestattet</li></ol>
 <h2>Artikel 7 (Verbotene Handlungen)</h2>
